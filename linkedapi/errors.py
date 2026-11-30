@@ -160,6 +160,7 @@ LinkedApiErrorType = Literal[
     "signalLimitReached",
     "signalNotFound",
     "signalStopped",
+    "insufficientEnrichmentCredits",
 ]
 LINKED_API_ERROR_TYPES: tuple[str, ...] = (
     "linkedApiTokenRequired",
@@ -188,6 +189,7 @@ LINKED_API_ERROR_TYPES: tuple[str, ...] = (
     "signalLimitReached",
     "signalNotFound",
     "signalStopped",
+    "insufficientEnrichmentCredits",
 )
 
 

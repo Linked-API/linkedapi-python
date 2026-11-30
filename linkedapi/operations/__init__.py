@@ -10,6 +10,8 @@ from linkedapi.operations.fetch_company import FetchCompany, FetchCompanyMapper
 from linkedapi.operations.fetch_job import FetchJob, FetchJobMapper
 from linkedapi.operations.fetch_person import FetchPerson, FetchPersonMapper
 from linkedapi.operations.fetch_post import FetchPost, FetchPostMapper
+from linkedapi.operations.find_person_by_email import FindPersonByEmail
+from linkedapi.operations.find_person_email import FindPersonEmail
 from linkedapi.operations.ignore_invitation import IgnoreInvitation
 from linkedapi.operations.manage_conversation import ManageConversation
 from linkedapi.operations.nv_create_list import NvCreateList
@@ -85,6 +87,8 @@ __all__ = [
     "FetchPersonMapper",
     "FetchPost",
     "FetchPostMapper",
+    "FindPersonByEmail",
+    "FindPersonEmail",
     "IgnoreInvitation",
     "ManageConversation",
     "NvCreateList",

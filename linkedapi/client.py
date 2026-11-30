@@ -20,6 +20,8 @@ from linkedapi.operations import (
     FetchJob,
     FetchPerson,
     FetchPost,
+    FindPersonByEmail,
+    FindPersonEmail,
     IgnoreInvitation,
     ManageConversation,
     NvCreateList,
@@ -130,6 +132,8 @@ class LinkedApi:
         self.search_posts = SearchPosts(self.http_client)
         self.fetch_company = FetchCompany(self.http_client)
         self.fetch_person = FetchPerson(self.http_client)
+        self.find_person_email = FindPersonEmail(self.http_client)
+        self.find_person_by_email = FindPersonByEmail(self.http_client)
         self.endorse_person_skill = EndorsePersonSkill(self.http_client)
         self.endorse_person_skills = EndorsePersonSkills(self.http_client)
         self.fetch_post = FetchPost(self.http_client)
@@ -202,6 +206,8 @@ class LinkedApi:
             self.search_posts,
             self.fetch_company,
             self.fetch_person,
+            self.find_person_email,
+            self.find_person_by_email,
             self.endorse_person_skill,
             self.endorse_person_skills,
             self.fetch_post,

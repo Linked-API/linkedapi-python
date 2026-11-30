@@ -42,6 +42,7 @@ def test_error_type_sets_match_node_contract() -> None:
         "signalLimitReached",
         "signalNotFound",
         "signalStopped",
+        "insufficientEnrichmentCredits",
     )
     assert LINKED_API_ACTION_ERROR_TYPES == (
         "personNotFound",

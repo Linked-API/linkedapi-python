@@ -46,6 +46,8 @@ from linkedapi.operations import (
     FetchPersonMapper,
     FetchPost,
     FetchPostMapper,
+    FindPersonByEmail,
+    FindPersonEmail,
     IgnoreInvitation,
     ManageConversation,
     NvCreateList,
@@ -116,7 +118,7 @@ from linkedapi.webhooks import (
     verify_webhook_signature,
 )
 
-__version__ = "1.6.2"
+__version__ = "1.6.3"
 PredefinedOperation = Operation
 
 __all__ = [
@@ -143,6 +145,8 @@ __all__ = [
     "FetchJobMapper",
     "FetchPerson",
     "FetchPersonMapper",
+    "FindPersonByEmail",
+    "FindPersonEmail",
     "FetchPost",
     "FetchPostMapper",
     "HttpClient",

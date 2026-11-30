@@ -29,6 +29,8 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
     operation_names = [
         "custom_workflow",
         "fetch_person",
+        "find_person_email",
+        "find_person_by_email",
         "nv_fetch_person",
         "fetch_company",
         "nv_fetch_company",
@@ -103,7 +105,7 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         assert hasattr(operation, "execute")
         assert hasattr(operation, "result")
         assert hasattr(operation, "cancel")
-    assert len(linkedapi.operations) == 69
+    assert len(linkedapi.operations) == 71
 
 
 def test_operation_mappers_match_node_contract() -> None:
