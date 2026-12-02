@@ -14,6 +14,7 @@ from linkedapi import (
     LinkedApiRequestError,
     SetWebhookParams,
     SignalIdParams,
+    SignalJobFilter,
     SignalPollRequest,
     SignalPostSearchFilter,
     SignalWebhookEvent,
@@ -49,6 +50,32 @@ COMMENT_EVENT: dict[str, Any] = {
         "isReply": True,
         "parentCommentUrn": "urn:li:comment:(activity:1,2)",
     },
+}
+
+
+JOB_EVENT: dict[str, Any] = {
+    "id": "sigev-3",
+    "signalId": "sigsub-4",
+    "signalType": "jobSearch",
+    "label": None,
+    "type": "jobPosted",
+    "detectedAt": "2026-12-01T09:00:00Z",
+    "job": {
+        "jobId": "4416248954",
+        "urn": None,
+        "jobUrl": "https://www.linkedin.com/jobs/view/4416248954/",
+        "title": "Backend Engineer",
+        "companyName": "Example",
+        "location": "United States",
+        "workplaceType": "remote",
+        "postedDate": "2h",
+        "salary": None,
+        "easyApply": True,
+        "isPromoted": False,
+        "isSimilarMatch": False,
+    },
+    "isReposted": True,
+    "previousReport": {"eventId": "sigev-1", "reportedAt": "2026-11-24T09:00:00Z"},
 }
 
 
@@ -220,6 +247,57 @@ def test_poll_signals_parses_alert_events(fake_http_client: FakeHttpClient) -> N
     assert event.alert.subject.urn == "urn:li:fs_salesCompany:1000"
     assert event.subject_urn == "urn:li:organization:1000"
     assert event.subject_hashed_url == "https://www.linkedin.com/company/1000"
+
+
+def test_poll_signals_parses_job_events(fake_http_client: FakeHttpClient) -> None:
+    fake_http_client.queue_response(result={"events": [JOB_EVENT]})
+
+    result = LinkedApi(fake_http_client).poll_signals()
+
+    assert result.data is not None
+    event = result.data[0]
+    assert event.type == "jobPosted"
+    assert event.job is not None
+    assert event.job.posted_date == "2h"
+    assert event.is_reposted is True
+    assert event.previous_report is not None
+    assert event.previous_report.event_id == "sigev-1"
+
+
+def test_create_job_search_signal_keeps_its_criteria(fake_http_client: FakeHttpClient) -> None:
+    fake_http_client.queue_response(
+        result={
+            **SIGNAL,
+            "type": "jobSearch",
+            "term": "backend engineer",
+            "location": "United States",
+            "filter": {"easyApply": True},
+        }
+    )
+
+    result = LinkedApi(fake_http_client).create_signal(
+        CreateSignalParams(
+            type="jobSearch",
+            term="backend engineer",
+            location="United States",
+            filter=SignalJobFilter(easy_apply=True),
+        )
+    )
+
+    assert fake_http_client.calls == [
+        (
+            "POST",
+            "/signals",
+            {
+                "type": "jobSearch",
+                "term": "backend engineer",
+                "location": "United States",
+                "filter": {"easyApply": True},
+            },
+        )
+    ]
+    assert result.data is not None
+    assert result.data.filter == {"easyApply": True}
 
 
 def test_poll_signals_without_request_sends_empty_body(fake_http_client: FakeHttpClient) -> None:

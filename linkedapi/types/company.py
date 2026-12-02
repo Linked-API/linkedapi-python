@@ -5,6 +5,7 @@ from typing import Literal, TypeAlias
 from pydantic import Field
 
 from linkedapi.types.base import LinkedApiModel
+from linkedapi.types.jobs import JobDatePosted, SearchJobResult
 from linkedapi.types.params import BaseActionParams, LimitParams, LimitSinceParams
 from linkedapi.types.person import YearsOfExperience
 from linkedapi.types.post import Post
@@ -48,12 +49,11 @@ class Company(LinkedApiModel):
     website: str | None = None
     employees_count: int | None = None
     year_founded: int | None = None
-    venture_financing: bool | None = None
-    jobs_count: int | None = None
     logo_url: str | None = None
     employees: list[StCompanyEmployee] | None = None
     dms: list[StCompanyDm] | None = None
     posts: list[Post] | None = None
+    jobs: list[SearchJobResult] | None = None
 
 
 class BaseFetchCompanyParams(BaseActionParams):
@@ -61,12 +61,14 @@ class BaseFetchCompanyParams(BaseActionParams):
     retrieve_employees: bool | None = None
     retrieve_dms: bool | None = Field(default=None, alias="retrieveDMs")
     retrieve_posts: bool | None = None
+    retrieve_jobs: bool | None = None
 
 
 class BaseFetchCompanyParamsWide(BaseFetchCompanyParams):
     retrieve_employees: Literal[True] = True
     retrieve_dms: Literal[True] = Field(default=True, alias="retrieveDMs")
     retrieve_posts: Literal[True] = True
+    retrieve_jobs: Literal[True] = True
 
 
 class StCompanyEmployeesFilter(LinkedApiModel):
@@ -83,10 +85,21 @@ class StCompanyEmployeesRetrievalConfig(LimitParams):
     filter: StCompanyEmployeesFilter | None = None
 
 
+class CompanyJobsRetrievalConfig(LimitParams):
+    """What retrieve_jobs reads. "include_subsidiaries" widens the search to the employer family
+    LinkedIn groups with the company - for Microsoft, that includes GitHub - so a job may name
+    another company; read each job's "company_name"."""
+
+    location: str | None = None
+    include_subsidiaries: bool | None = None
+    date_posted: JobDatePosted | None = None
+
+
 class FetchCompanyParams(BaseFetchCompanyParams):
     employees_retrieval_config: StCompanyEmployeesRetrievalConfig | None = None
     dms_retrieval_config: LimitParams | None = Field(default=None, alias="dmsRetrievalConfig")
     posts_retrieval_config: LimitSinceParams | None = None
+    jobs_retrieval_config: CompanyJobsRetrievalConfig | None = None
 
 
 FetchCompanyResult: TypeAlias = Company

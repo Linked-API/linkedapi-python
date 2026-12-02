@@ -1,9 +1,11 @@
 from linkedapi.operations.accept_invitation import AcceptInvitation
+from linkedapi.operations.archive_job import ArchiveJob
 from linkedapi.operations.check_connection_status import CheckConnectionStatus
 from linkedapi.operations.comment_on_post import CommentOnPost
 from linkedapi.operations.create_post import CreatePost
 from linkedapi.operations.create_repost import CreateRepost
 from linkedapi.operations.custom_workflow import CustomWorkflow
+from linkedapi.operations.delete_tracked_job import DeleteTrackedJob
 from linkedapi.operations.endorse_person_skill import EndorsePersonSkill
 from linkedapi.operations.endorse_person_skills import EndorsePersonSkills
 from linkedapi.operations.fetch_company import FetchCompany, FetchCompanyMapper
@@ -59,24 +61,31 @@ from linkedapi.operations.retrieve_pending_requests import RetrievePendingReques
 from linkedapi.operations.retrieve_performance import RetrievePerformance
 from linkedapi.operations.retrieve_profile_viewers import RetrieveProfileViewers
 from linkedapi.operations.retrieve_ssi import RetrieveSSI
+from linkedapi.operations.retrieve_tracked_jobs import RetrieveTrackedJobs
+from linkedapi.operations.save_job import SaveJob
 from linkedapi.operations.search_companies import SearchCompanies
 from linkedapi.operations.search_jobs import SearchJobs
 from linkedapi.operations.search_people import SearchPeople
 from linkedapi.operations.search_posts import SearchPosts
 from linkedapi.operations.send_connection_request import SendConnectionRequest
 from linkedapi.operations.send_message import SendMessage
+from linkedapi.operations.set_job_stage import SetJobStage
 from linkedapi.operations.sync_conversation import SyncConversation
 from linkedapi.operations.sync_inbox import SyncInbox
 from linkedapi.operations.sync_network import SyncNetwork
+from linkedapi.operations.unarchive_job import UnarchiveJob
+from linkedapi.operations.unsave_job import UnsaveJob
 from linkedapi.operations.withdraw_connection_request import WithdrawConnectionRequest
 
 __all__ = [
     "AcceptInvitation",
+    "ArchiveJob",
     "CheckConnectionStatus",
     "CommentOnPost",
     "CreatePost",
     "CreateRepost",
     "CustomWorkflow",
+    "DeleteTrackedJob",
     "EndorsePersonSkill",
     "EndorsePersonSkills",
     "FetchCompany",
@@ -139,14 +148,19 @@ __all__ = [
     "RetrievePerformance",
     "RetrieveProfileViewers",
     "RetrieveSSI",
+    "RetrieveTrackedJobs",
+    "SaveJob",
     "SearchCompanies",
     "SearchJobs",
     "SearchPeople",
     "SearchPosts",
     "SendConnectionRequest",
     "SendMessage",
+    "SetJobStage",
     "SyncConversation",
     "SyncInbox",
     "SyncNetwork",
+    "UnarchiveJob",
+    "UnsaveJob",
     "WithdrawConnectionRequest",
 ]

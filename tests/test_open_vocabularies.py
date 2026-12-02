@@ -12,6 +12,7 @@ from linkedapi.types.base import LinkedApiModel
 
 FUTURE_VALUE = "someFutureValue"
 PERSON_URL = "https://www.linkedin.com/in/fixture-person"
+JOB_URL = "https://www.linkedin.com/jobs/view/4416248954/"
 
 RESPONSE_VOCABULARIES = [
     ("AccountWebhookEvent", "type", "account.active"),
@@ -135,6 +136,15 @@ REQUEST_VOCABULARIES = [
     ("SignalPollRequest", "signal_type", "network", False),
     ("SignalPollRequest", "event_type", "postPublished", False),
     ("SignalPostSearchFilter", "content_type", "videos", False),
+    ("SignalJobFilter", "experience_levels", "entryLevel", True),
+    ("SignalJobPreferences", "employment_types", "fullTime", True),
+    ("CompanyJobsRetrievalConfig", "date_posted", "pastWeek", False),
+    ("RetrieveTrackedJobsParams", "stage", "applied", False),
+    ("SetJobStageParams", "stage", "interview", False),
+    ("SetJobStageParams", "current_stage", "saved", False),
+    ("UnarchiveJobParams", "stage", "saved", False),
+    ("ArchiveJobParams", "current_stage", "applied", False),
+    ("DeleteTrackedJobParams", "current_stage", "archived", False),
     ("SignalPostSearchFilter", "posted_by", "me", True),
     ("SetWebhookParams", "events", "signal.*", True),
     ("StCompanyEmployeesFilter", "connection_degrees", "1st", True),
@@ -164,6 +174,11 @@ VALID_PAYLOADS: dict[str, dict[str, Any]] = {
     "PersonEmail": {"address": "person@example.com", "source": "provider", "type": "work"},
     "SetSeatsParams": {"quantity": 1, "seatType": "core", "billingPeriod": "month"},
     "SetWebhookParams": {"url": "https://example.test/webhook"},
+    "RetrieveTrackedJobsParams": {"stage": "applied"},
+    "SetJobStageParams": {"jobUrl": JOB_URL, "stage": "interview"},
+    "UnarchiveJobParams": {"jobUrl": JOB_URL, "stage": "saved"},
+    "ArchiveJobParams": {"jobUrl": JOB_URL},
+    "DeleteTrackedJobParams": {"jobUrl": JOB_URL},
     "SetWebhookPayloadModeParams": {"id": "webhook-1", "payloadMode": "thin"},
     "SetWebhookEventsParams": {"id": "webhook-1", "events": ["workflow.created"]},
 }

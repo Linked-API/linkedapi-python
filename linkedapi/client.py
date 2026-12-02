@@ -9,11 +9,13 @@ from linkedapi.http import HttpClient, LinkedApiHttpClient
 from linkedapi.mappers import MappedResponse
 from linkedapi.operations import (
     AcceptInvitation,
+    ArchiveJob,
     CheckConnectionStatus,
     CommentOnPost,
     CreatePost,
     CreateRepost,
     CustomWorkflow,
+    DeleteTrackedJob,
     EndorsePersonSkill,
     EndorsePersonSkills,
     FetchCompany,
@@ -69,15 +71,20 @@ from linkedapi.operations import (
     RetrievePerformance,
     RetrieveProfileViewers,
     RetrieveSSI,
+    RetrieveTrackedJobs,
+    SaveJob,
     SearchCompanies,
     SearchJobs,
     SearchPeople,
     SearchPosts,
     SendConnectionRequest,
     SendMessage,
+    SetJobStage,
     SyncConversation,
     SyncInbox,
     SyncNetwork,
+    UnarchiveJob,
+    UnsaveJob,
     WithdrawConnectionRequest,
 )
 from linkedapi.types import AccountInfo, LinkedApiActionError, LinkedApiResponse, serialize_value
@@ -138,6 +145,13 @@ class LinkedApi:
         self.endorse_person_skills = EndorsePersonSkills(self.http_client)
         self.fetch_post = FetchPost(self.http_client)
         self.fetch_job = FetchJob(self.http_client)
+        self.retrieve_tracked_jobs = RetrieveTrackedJobs(self.http_client)
+        self.save_job = SaveJob(self.http_client)
+        self.unsave_job = UnsaveJob(self.http_client)
+        self.set_job_stage = SetJobStage(self.http_client)
+        self.archive_job = ArchiveJob(self.http_client)
+        self.unarchive_job = UnarchiveJob(self.http_client)
+        self.delete_tracked_job = DeleteTrackedJob(self.http_client)
         self.react_to_post = ReactToPost(self.http_client)
         self.comment_on_post = CommentOnPost(self.http_client)
         self.react_to_comment = ReactToComment(self.http_client)
@@ -212,6 +226,13 @@ class LinkedApi:
             self.endorse_person_skills,
             self.fetch_post,
             self.fetch_job,
+            self.retrieve_tracked_jobs,
+            self.save_job,
+            self.unsave_job,
+            self.set_job_stage,
+            self.archive_job,
+            self.unarchive_job,
+            self.delete_tracked_job,
             self.react_to_post,
             self.comment_on_post,
             self.react_to_comment,

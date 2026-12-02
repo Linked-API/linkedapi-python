@@ -16,11 +16,13 @@ class FetchCompanyMapper(ThenWorkflowMapper[FetchCompanyParams, Company]):
                 ),
                 ActionConfig("retrieve_dms", "st.retrieveCompanyDMs", "dms_retrieval_config"),
                 ActionConfig("retrieve_posts", "st.retrieveCompanyPosts", "posts_retrieval_config"),
+                ActionConfig("retrieve_jobs", "st.retrieveCompanyJobs", "jobs_retrieval_config"),
             ],
             response_mappings=[
                 ResponseMapping("st.retrieveCompanyEmployees", "employees"),
                 ResponseMapping("st.retrieveCompanyDMs", "dms"),
                 ResponseMapping("st.retrieveCompanyPosts", "posts"),
+                ResponseMapping("st.retrieveCompanyJobs", "jobs"),
             ],
             base_action_type="st.openCompanyPage",
             default_params={"basicInfo": True},

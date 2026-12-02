@@ -150,6 +150,7 @@ class SearchJobResult(LinkedApiModel):
     company_name: str | None = None
     location: str | None = None
     workplace_type: str | None = None
+    posted_date: str | None = None
     salary: JobSalary | None = None
     easy_apply: bool | None = None
     is_promoted: bool | None = None

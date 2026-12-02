@@ -31,6 +31,7 @@ WebhookEventType = Literal[
     "signal.connectionAdded",
     "signal.connectionRequestReceived",
     "signal.alertPublished",
+    "signal.jobPosted",
     "webhook.test",
 ]
 WebhookEventSelector = Literal[
@@ -55,6 +56,7 @@ WebhookEventSelector = Literal[
     "signal.connectionAdded",
     "signal.connectionRequestReceived",
     "signal.alertPublished",
+    "signal.jobPosted",
     "workflow.*",
     "account.*",
     "inbox.*",
@@ -261,6 +263,7 @@ class SignalWebhookEvent(LinkedApiModel):
             "signal.connectionAdded",
             "signal.connectionRequestReceived",
             "signal.alertPublished",
+            "signal.jobPosted",
         ]
         | str
     )

@@ -36,6 +36,13 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         "nv_fetch_company",
         "fetch_post",
         "fetch_job",
+        "retrieve_tracked_jobs",
+        "save_job",
+        "unsave_job",
+        "set_job_stage",
+        "archive_job",
+        "unarchive_job",
+        "delete_tracked_job",
         "search_people",
         "nv_search_people",
         "search_companies",
@@ -105,7 +112,7 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         assert hasattr(operation, "execute")
         assert hasattr(operation, "result")
         assert hasattr(operation, "cancel")
-    assert len(linkedapi.operations) == 71
+    assert len(linkedapi.operations) == 78
 
 
 def test_operation_mappers_match_node_contract() -> None:
