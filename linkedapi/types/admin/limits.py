@@ -17,6 +17,7 @@ LimitCategory = Literal[
     "nvPersonProfileViews",
     "nvCompanyPageViews",
     "nvMessages",
+    "nvSaves",
     "rcPersonProfileViews",
     "rcSearchQueries",
     "rcMessages",
