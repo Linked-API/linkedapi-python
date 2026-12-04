@@ -125,7 +125,7 @@ from linkedapi.webhooks import (
     verify_webhook_signature,
 )
 
-__version__ = "1.6.4"
+__version__ = "1.6.5"
 PredefinedOperation = Operation
 
 __all__ = [
