@@ -105,6 +105,14 @@ class FetchCompanyParams(BaseFetchCompanyParams):
 FetchCompanyResult: TypeAlias = Company
 
 
+class FollowCompanyParams(BaseActionParams):
+    company_url: str
+
+
+class UnfollowCompanyParams(BaseActionParams):
+    company_url: str
+
+
 class NvCompanyEmployee(LinkedApiModel):
     name: str | None = None
     urn: str | None = None

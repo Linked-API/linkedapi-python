@@ -67,6 +67,14 @@ class EndorsePersonSkillsParams(BaseActionParams):
     skill_name_patterns: list[str] | None = None
 
 
+class FollowPersonParams(BaseActionParams):
+    person_url: str
+
+
+class UnfollowPersonParams(BaseActionParams):
+    person_url: str
+
+
 class PersonSkillEndorsement(BaseActionParams):
     skill_name: str
     success: bool

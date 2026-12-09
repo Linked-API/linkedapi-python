@@ -48,6 +48,7 @@ def test_error_type_sets_match_node_contract() -> None:
         "personNotFound",
         "leadLocked",
         "selfProfileNotAllowed",
+        "personNotFollowable",
         "personLikelyChangedPublicUrl",
         "messagingNotAllowed",
         "alreadyPending",
@@ -115,6 +116,12 @@ def test_error_type_sets_match_node_contract() -> None:
         "conversationsNotSynced",
         "threadNotFound",
         "ssiNotAvailable",
+        "profileFieldNotSupported",
+        "invalidProfileValue",
+        "profileEditConflict",
+        "profileEditorNotLoaded",
+        "profileEditorUnsupported",
+        "profileUpdateUnconfirmed",
         "unexpectedError",
     )
 

@@ -55,6 +55,7 @@ from linkedapi.types.company import (
     CompanyJobsRetrievalConfig,
     FetchCompanyParams,
     FetchCompanyResult,
+    FollowCompanyParams,
     NvBaseFetchCompanyParams,
     NvBaseFetchCompanyParamsWide,
     NvCompany,
@@ -68,6 +69,7 @@ from linkedapi.types.company import (
     StCompanyEmployee,
     StCompanyEmployeesFilter,
     StCompanyEmployeesRetrievalConfig,
+    UnfollowCompanyParams,
 )
 from linkedapi.types.connection import (
     AcceptInvitationParams,
@@ -211,6 +213,7 @@ from linkedapi.types.person import (
     EndorsePersonSkillsParams,
     FetchPersonParams,
     FetchPersonResult,
+    FollowPersonParams,
     LanguageProficiency,
     LocationType,
     Person,
@@ -221,6 +224,7 @@ from linkedapi.types.person import (
     PersonLanguage,
     PersonSkill,
     PersonSkillEndorsement,
+    UnfollowPersonParams,
     YearsOfExperience,
 )
 from linkedapi.types.post import (
@@ -261,6 +265,13 @@ from linkedapi.types.post import (
     ReactToPostParams,
     ReplyToCommentParams,
     ReplyToCommentResult,
+)
+from linkedapi.types.profile_update import (
+    ProfileUpdateChanges,
+    ProfileUpdateDifference,
+    ProfileUpdateResult,
+    UpdateProfileAboutParams,
+    UpdateProfileIntroParams,
 )
 from linkedapi.types.profile_viewers import (
     ProfileViewer,
@@ -495,6 +506,8 @@ __all__ = [
     "FindPersonEmailParams",
     "FindPersonEmailResult",
     "FindPersonEmailSource",
+    "FollowCompanyParams",
+    "FollowPersonParams",
     "GetConnectionSessionParams",
     "GetLimitsParams",
     "GetLimitsUsageParams",
@@ -628,6 +641,9 @@ __all__ = [
     "PostSearchSort",
     "PostTargetParams",
     "PostType",
+    "ProfileUpdateChanges",
+    "ProfileUpdateDifference",
+    "ProfileUpdateResult",
     "ProfileViewer",
     "ProfileViewerType",
     "PublishedPostResult",
@@ -758,8 +774,12 @@ __all__ = [
     "SyncNetworkParams",
     "TrackedJob",
     "UnarchiveJobParams",
+    "UnfollowCompanyParams",
+    "UnfollowPersonParams",
     "UnknownWebhookEvent",
     "UnsaveJobParams",
+    "UpdateProfileAboutParams",
+    "UpdateProfileIntroParams",
     "WebhookDelivery",
     "WebhookDeliveryStatus",
     "WebhookEvent",

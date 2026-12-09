@@ -50,6 +50,8 @@ from linkedapi.operations import (
     FetchPostMapper,
     FindPersonByEmail,
     FindPersonEmail,
+    FollowCompany,
+    FollowPerson,
     IgnoreInvitation,
     ManageConversation,
     NvCreateList,
@@ -113,7 +115,11 @@ from linkedapi.operations import (
     SyncInbox,
     SyncNetwork,
     UnarchiveJob,
+    UnfollowCompany,
+    UnfollowPerson,
     UnsaveJob,
+    UpdateProfileAbout,
+    UpdateProfileIntro,
     WithdrawConnectionRequest,
 )
 from linkedapi.types import *  # noqa: F403
@@ -125,7 +131,7 @@ from linkedapi.webhooks import (
     verify_webhook_signature,
 )
 
-__version__ = "1.6.5"
+__version__ = "1.6.6"
 PredefinedOperation = Operation
 
 __all__ = [
@@ -158,6 +164,8 @@ __all__ = [
     "FetchPostMapper",
     "FindPersonByEmail",
     "FindPersonEmail",
+    "FollowCompany",
+    "FollowPerson",
     "HttpClient",
     "IgnoreInvitation",
     "LINKED_API_ACTION_ERROR_TYPES",
@@ -238,7 +246,11 @@ __all__ = [
     "SyncNetwork",
     "ThenWorkflowMapper",
     "UnarchiveJob",
+    "UnfollowCompany",
+    "UnfollowPerson",
     "UnsaveJob",
+    "UpdateProfileAbout",
+    "UpdateProfileIntro",
     "VoidWorkflowMapper",
     "WEBHOOK_SIGNATURE_HEADER",
     "WEBHOOK_SIGNATURE_TIMESTAMP_HEADER",

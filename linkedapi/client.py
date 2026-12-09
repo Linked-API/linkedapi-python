@@ -24,6 +24,8 @@ from linkedapi.operations import (
     FetchPost,
     FindPersonByEmail,
     FindPersonEmail,
+    FollowCompany,
+    FollowPerson,
     IgnoreInvitation,
     ManageConversation,
     NvCreateList,
@@ -84,7 +86,11 @@ from linkedapi.operations import (
     SyncInbox,
     SyncNetwork,
     UnarchiveJob,
+    UnfollowCompany,
+    UnfollowPerson,
     UnsaveJob,
+    UpdateProfileAbout,
+    UpdateProfileIntro,
     WithdrawConnectionRequest,
 )
 from linkedapi.types import AccountInfo, LinkedApiActionError, LinkedApiResponse, serialize_value
@@ -143,6 +149,10 @@ class LinkedApi:
         self.find_person_by_email = FindPersonByEmail(self.http_client)
         self.endorse_person_skill = EndorsePersonSkill(self.http_client)
         self.endorse_person_skills = EndorsePersonSkills(self.http_client)
+        self.follow_person = FollowPerson(self.http_client)
+        self.unfollow_person = UnfollowPerson(self.http_client)
+        self.follow_company = FollowCompany(self.http_client)
+        self.unfollow_company = UnfollowCompany(self.http_client)
         self.fetch_post = FetchPost(self.http_client)
         self.fetch_job = FetchJob(self.http_client)
         self.retrieve_tracked_jobs = RetrieveTrackedJobs(self.http_client)
@@ -162,6 +172,8 @@ class LinkedApi:
         self.retrieve_ssi = RetrieveSSI(self.http_client)
         self.retrieve_performance = RetrievePerformance(self.http_client)
         self.retrieve_profile_viewers = RetrieveProfileViewers(self.http_client)
+        self.update_profile_intro = UpdateProfileIntro(self.http_client)
+        self.update_profile_about = UpdateProfileAbout(self.http_client)
         self.nv_send_message = NvSendMessage(self.http_client)
         self.nv_sync_conversation = NvSyncConversation(self.http_client)
         self.nv_sync_inbox = NvSyncInbox(self.http_client)
@@ -224,6 +236,10 @@ class LinkedApi:
             self.find_person_by_email,
             self.endorse_person_skill,
             self.endorse_person_skills,
+            self.follow_person,
+            self.unfollow_person,
+            self.follow_company,
+            self.unfollow_company,
             self.fetch_post,
             self.fetch_job,
             self.retrieve_tracked_jobs,
@@ -243,6 +259,8 @@ class LinkedApi:
             self.retrieve_ssi,
             self.retrieve_performance,
             self.retrieve_profile_viewers,
+            self.update_profile_intro,
+            self.update_profile_about,
             self.nv_send_message,
             self.nv_sync_conversation,
             self.nv_sync_inbox,

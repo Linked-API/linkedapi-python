@@ -14,6 +14,8 @@ from linkedapi.operations.fetch_person import FetchPerson, FetchPersonMapper
 from linkedapi.operations.fetch_post import FetchPost, FetchPostMapper
 from linkedapi.operations.find_person_by_email import FindPersonByEmail
 from linkedapi.operations.find_person_email import FindPersonEmail
+from linkedapi.operations.follow_company import FollowCompany
+from linkedapi.operations.follow_person import FollowPerson
 from linkedapi.operations.ignore_invitation import IgnoreInvitation
 from linkedapi.operations.manage_conversation import ManageConversation
 from linkedapi.operations.nv_create_list import NvCreateList
@@ -74,7 +76,11 @@ from linkedapi.operations.sync_conversation import SyncConversation
 from linkedapi.operations.sync_inbox import SyncInbox
 from linkedapi.operations.sync_network import SyncNetwork
 from linkedapi.operations.unarchive_job import UnarchiveJob
+from linkedapi.operations.unfollow_company import UnfollowCompany
+from linkedapi.operations.unfollow_person import UnfollowPerson
 from linkedapi.operations.unsave_job import UnsaveJob
+from linkedapi.operations.update_profile_about import UpdateProfileAbout
+from linkedapi.operations.update_profile_intro import UpdateProfileIntro
 from linkedapi.operations.withdraw_connection_request import WithdrawConnectionRequest
 
 __all__ = [
@@ -98,6 +104,8 @@ __all__ = [
     "FetchPostMapper",
     "FindPersonByEmail",
     "FindPersonEmail",
+    "FollowCompany",
+    "FollowPerson",
     "IgnoreInvitation",
     "ManageConversation",
     "NvCreateList",
@@ -161,6 +169,10 @@ __all__ = [
     "SyncInbox",
     "SyncNetwork",
     "UnarchiveJob",
+    "UnfollowCompany",
+    "UnfollowPerson",
     "UnsaveJob",
+    "UpdateProfileAbout",
+    "UpdateProfileIntro",
     "WithdrawConnectionRequest",
 ]

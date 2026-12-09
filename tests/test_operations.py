@@ -97,6 +97,10 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         "react_to_post",
         "endorse_person_skill",
         "endorse_person_skills",
+        "follow_person",
+        "unfollow_person",
+        "follow_company",
+        "unfollow_company",
         "comment_on_post",
         "react_to_comment",
         "reply_to_comment",
@@ -105,6 +109,8 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         "retrieve_ssi",
         "retrieve_performance",
         "retrieve_profile_viewers",
+        "update_profile_intro",
+        "update_profile_about",
     ]
 
     for name in operation_names:
@@ -112,7 +118,7 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         assert hasattr(operation, "execute")
         assert hasattr(operation, "result")
         assert hasattr(operation, "cancel")
-    assert len(linkedapi.operations) == 78
+    assert len(linkedapi.operations) == 84
 
 
 def test_operation_mappers_match_node_contract() -> None:
