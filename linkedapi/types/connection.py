@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import model_validator
+from pydantic import Field, model_validator
 
 from linkedapi.types.base import LinkedApiModel
 from linkedapi.types.params import BaseActionParams, LimitParams
@@ -36,6 +36,11 @@ class CheckConnectionStatusResult(LinkedApiModel):
 class WithdrawConnectionRequestParams(BaseActionParams):
     person_url: str
     unfollow: bool | None = None
+
+
+class WithdrawConnectionRequestsParams(BaseActionParams):
+    older_than: str | None = None
+    limit: int | None = Field(default=None, ge=1, le=50)
 
 
 class RetrievePendingRequestsResult(LinkedApiModel):

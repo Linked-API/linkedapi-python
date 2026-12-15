@@ -101,9 +101,12 @@ from linkedapi.operations import (
     RetrievePendingRequests,
     RetrievePerformance,
     RetrieveProfileViewers,
+    RetrieveSavedPosts,
     RetrieveSSI,
+    RetrieveThreads,
     RetrieveTrackedJobs,
     SaveJob,
+    SavePost,
     SearchCompanies,
     SearchJobs,
     SearchPeople,
@@ -118,9 +121,11 @@ from linkedapi.operations import (
     UnfollowCompany,
     UnfollowPerson,
     UnsaveJob,
+    UnsavePost,
     UpdateProfileAbout,
     UpdateProfileIntro,
     WithdrawConnectionRequest,
+    WithdrawConnectionRequests,
 )
 from linkedapi.types import *  # noqa: F403
 from linkedapi.types import __all__ as _types_all
@@ -131,7 +136,7 @@ from linkedapi.webhooks import (
     verify_webhook_signature,
 )
 
-__version__ = "1.6.6"
+__version__ = "1.6.7"
 PredefinedOperation = Operation
 
 __all__ = [
@@ -226,11 +231,15 @@ __all__ = [
     "ResponseMapping",
     "RetrieveConnections",
     "RetrieveFeed",
+    "RetrieveSavedPosts",
+    "SavePost",
+    "UnsavePost",
     "RetrieveInvitations",
     "RetrievePendingRequests",
     "RetrievePerformance",
     "RetrieveProfileViewers",
     "RetrieveSSI",
+    "RetrieveThreads",
     "RetrieveTrackedJobs",
     "SaveJob",
     "SearchCompanies",
@@ -255,6 +264,7 @@ __all__ = [
     "WEBHOOK_SIGNATURE_HEADER",
     "WEBHOOK_SIGNATURE_TIMESTAMP_HEADER",
     "WithdrawConnectionRequest",
+    "WithdrawConnectionRequests",
     "__version__",
     "get_changelog",
     "parse_webhook_event",

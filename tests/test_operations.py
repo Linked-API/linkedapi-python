@@ -13,6 +13,9 @@ from linkedapi import (
     LinkedApi,
     LinkedApiConfig,
     RetrieveFeedParams,
+    RetrieveSavedPostsParams,
+    SavedPost,
+    SavePostParams,
     SearchPostActor,
     SearchPostResult,
     SearchPostsCompanyFilter,
@@ -20,6 +23,7 @@ from linkedapi import (
     SearchPostsParams,
     SearchPostsPersonFilter,
     SimpleWorkflowMapper,
+    UnsavePostParams,
     VoidWorkflowMapper,
 )
 
@@ -52,18 +56,23 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         "send_connection_request",
         "check_connection_status",
         "withdraw_connection_request",
+        "withdraw_connection_requests",
         "accept_invitation",
         "ignore_invitation",
         "retrieve_pending_requests",
         "retrieve_invitations",
         "retrieve_connections",
         "retrieve_feed",
+        "retrieve_saved_posts",
+        "save_post",
+        "unsave_post",
         "remove_connection",
         "send_message",
         "sync_conversation",
         "sync_inbox",
         "sync_network",
         "manage_conversation",
+        "retrieve_threads",
         "nv_send_message",
         "nv_sync_conversation",
         "nv_sync_inbox",
@@ -118,7 +127,7 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         assert hasattr(operation, "execute")
         assert hasattr(operation, "result")
         assert hasattr(operation, "cancel")
-    assert len(linkedapi.operations) == 84
+    assert len(linkedapi.operations) == 89
 
 
 def test_operation_mappers_match_node_contract() -> None:
@@ -185,6 +194,69 @@ def test_retrieve_feed_maps_params_and_feed_context() -> None:
     for invalid_limit in (0, 101):
         with pytest.raises(ValidationError):
             RetrieveFeedParams(limit=invalid_limit)
+
+
+def test_saved_posts_keep_targets_reduced_shape_and_list_order() -> None:
+    linkedapi = LinkedApi(LinkedApiConfig(linked_api_token="x", identification_token="y"))
+
+    assert linkedapi.save_post.mapper.map_request(SavePostParams(post_urn="urn:li:activity:1")) == {
+        "actionType": "st.savePost",
+        "postUrn": "urn:li:activity:1",
+    }
+    assert linkedapi.unsave_post.mapper.map_request(
+        UnsavePostParams(post_url="https://example.test/post")
+    ) == {
+        "actionType": "st.unsavePost",
+        "postUrl": "https://example.test/post",
+    }
+    assert linkedapi.retrieve_saved_posts.mapper.map_request(
+        RetrieveSavedPostsParams(limit=20)
+    ) == {
+        "actionType": "st.retrieveSavedPosts",
+        "limit": 20,
+    }
+
+    rows = [
+        {
+            "url": "https://example.test/older",
+            "time": "2026-01-01",
+            "activityUrn": "urn:li:activity:1",
+            "author": None,
+            "text": None,
+        },
+        {
+            "url": "https://example.test/newer",
+            "time": "2026-02-01",
+            "activityUrn": "urn:li:activity:2",
+            "author": {
+                "type": "person",
+                "urn": "urn:li:member:1",
+                "viewerState": {"connectionDegree": "2nd"},
+            },
+            "text": "Example post",
+        },
+    ]
+    for data in (rows, []):
+        result = linkedapi.retrieve_saved_posts.mapper.map_response(
+            {"actionType": "st.retrieveSavedPosts", "success": True, "data": data}
+        )
+        assert result.data is not None
+        assert [post.url for post in result.data] == [row["url"] for row in data]
+        assert all(isinstance(post, SavedPost) for post in result.data)
+        if result.data:
+            assert set(result.data[0].model_dump(by_alias=True)) == {
+                "url",
+                "time",
+                "activityUrn",
+                "author",
+                "text",
+            }
+            assert result.data[1].author is not None
+            assert result.data[1].author.urn == "urn:li:member:1"
+
+    for invalid_limit in (0, 101):
+        with pytest.raises(ValidationError):
+            RetrieveSavedPostsParams(limit=invalid_limit)
 
 
 def test_search_posts_maps_filter_params_and_actors_without_urn() -> None:

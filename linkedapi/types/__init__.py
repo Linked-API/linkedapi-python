@@ -90,6 +90,7 @@ from linkedapi.types.connection import (
     RetrievePendingRequestsResult,
     SendConnectionRequestParams,
     WithdrawConnectionRequestParams,
+    WithdrawConnectionRequestsParams,
 )
 from linkedapi.types.email import (
     EmailProviderStatus,
@@ -315,6 +316,12 @@ from linkedapi.types.rc_projects import (
     RcSaveToProjectResult,
 )
 from linkedapi.types.responses import LinkedApiRequestError, LinkedApiResponse
+from linkedapi.types.saved_posts import (
+    RetrieveSavedPostsParams,
+    SavedPost,
+    SavePostParams,
+    UnsavePostParams,
+)
 from linkedapi.types.search_companies import (
     AnnualRevenueFilter,
     MaxAnnualRevenue,
@@ -373,6 +380,7 @@ from linkedapi.types.statistics import (
     RetrievePerformanceResult,
     RetrieveSSIResult,
 )
+from linkedapi.types.threads import RetrieveThreadsParams, ThreadSummary
 from linkedapi.types.viewer_state import (
     ConnectionDegree,
     NvConnectionDegreeFilter,
@@ -703,12 +711,16 @@ __all__ = [
     "RetrievePerformanceResult",
     "RetrieveProfileViewersParams",
     "RetrieveSSIResult",
+    "RetrieveSavedPostsParams",
+    "RetrieveThreadsParams",
     "RetrieveTrackedJobsParams",
     "RevealWebhookSecretParams",
     "ReverseEmailProviderStatus",
     "RotateWebhookSecretParams",
     "SalaryPeriod",
     "SaveJobParams",
+    "SavePostParams",
+    "SavedPost",
     "SearchCompaniesFilter",
     "SearchCompaniesParams",
     "SearchCompanyResult",
@@ -772,12 +784,14 @@ __all__ = [
     "SyncConversationResult",
     "SyncInboxParams",
     "SyncNetworkParams",
+    "ThreadSummary",
     "TrackedJob",
     "UnarchiveJobParams",
     "UnfollowCompanyParams",
     "UnfollowPersonParams",
     "UnknownWebhookEvent",
     "UnsaveJobParams",
+    "UnsavePostParams",
     "UpdateProfileAboutParams",
     "UpdateProfileIntroParams",
     "WebhookDelivery",
@@ -790,6 +804,7 @@ __all__ = [
     "WebhookTestEvent",
     "WebhookTestEventData",
     "WithdrawConnectionRequestParams",
+    "WithdrawConnectionRequestsParams",
     "WorkflowCancelResponse",
     "WorkflowCompletion",
     "WorkflowCompletionSingleAction",

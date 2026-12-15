@@ -72,9 +72,12 @@ from linkedapi.operations import (
     RetrievePendingRequests,
     RetrievePerformance,
     RetrieveProfileViewers,
+    RetrieveSavedPosts,
     RetrieveSSI,
+    RetrieveThreads,
     RetrieveTrackedJobs,
     SaveJob,
+    SavePost,
     SearchCompanies,
     SearchJobs,
     SearchPeople,
@@ -89,9 +92,11 @@ from linkedapi.operations import (
     UnfollowCompany,
     UnfollowPerson,
     UnsaveJob,
+    UnsavePost,
     UpdateProfileAbout,
     UpdateProfileIntro,
     WithdrawConnectionRequest,
+    WithdrawConnectionRequests,
 )
 from linkedapi.types import AccountInfo, LinkedApiActionError, LinkedApiResponse, serialize_value
 from linkedapi.types.message import (
@@ -130,9 +135,11 @@ class LinkedApi:
         self.sync_inbox = SyncInbox(self.http_client)
         self.sync_network = SyncNetwork(self.http_client)
         self.manage_conversation = ManageConversation(self.http_client)
+        self.retrieve_threads = RetrieveThreads(self.http_client)
         self.check_connection_status = CheckConnectionStatus(self.http_client)
         self.send_connection_request = SendConnectionRequest(self.http_client)
         self.withdraw_connection_request = WithdrawConnectionRequest(self.http_client)
+        self.withdraw_connection_requests = WithdrawConnectionRequests(self.http_client)
         self.accept_invitation = AcceptInvitation(self.http_client)
         self.ignore_invitation = IgnoreInvitation(self.http_client)
         self.retrieve_pending_requests = RetrievePendingRequests(self.http_client)
@@ -169,6 +176,9 @@ class LinkedApi:
         self.create_post = CreatePost(self.http_client)
         self.create_repost = CreateRepost(self.http_client)
         self.retrieve_feed = RetrieveFeed(self.http_client)
+        self.retrieve_saved_posts = RetrieveSavedPosts(self.http_client)
+        self.save_post = SavePost(self.http_client)
+        self.unsave_post = UnsavePost(self.http_client)
         self.retrieve_ssi = RetrieveSSI(self.http_client)
         self.retrieve_performance = RetrievePerformance(self.http_client)
         self.retrieve_profile_viewers = RetrieveProfileViewers(self.http_client)
@@ -217,9 +227,11 @@ class LinkedApi:
             self.sync_inbox,
             self.sync_network,
             self.manage_conversation,
+            self.retrieve_threads,
             self.check_connection_status,
             self.send_connection_request,
             self.withdraw_connection_request,
+            self.withdraw_connection_requests,
             self.accept_invitation,
             self.ignore_invitation,
             self.retrieve_pending_requests,
@@ -256,6 +268,9 @@ class LinkedApi:
             self.create_post,
             self.create_repost,
             self.retrieve_feed,
+            self.retrieve_saved_posts,
+            self.save_post,
+            self.unsave_post,
             self.retrieve_ssi,
             self.retrieve_performance,
             self.retrieve_profile_viewers,

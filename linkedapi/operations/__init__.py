@@ -62,9 +62,12 @@ from linkedapi.operations.retrieve_invitations import RetrieveInvitations
 from linkedapi.operations.retrieve_pending_requests import RetrievePendingRequests
 from linkedapi.operations.retrieve_performance import RetrievePerformance
 from linkedapi.operations.retrieve_profile_viewers import RetrieveProfileViewers
+from linkedapi.operations.retrieve_saved_posts import RetrieveSavedPosts
 from linkedapi.operations.retrieve_ssi import RetrieveSSI
+from linkedapi.operations.retrieve_threads import RetrieveThreads
 from linkedapi.operations.retrieve_tracked_jobs import RetrieveTrackedJobs
 from linkedapi.operations.save_job import SaveJob
+from linkedapi.operations.save_post import SavePost
 from linkedapi.operations.search_companies import SearchCompanies
 from linkedapi.operations.search_jobs import SearchJobs
 from linkedapi.operations.search_people import SearchPeople
@@ -79,9 +82,11 @@ from linkedapi.operations.unarchive_job import UnarchiveJob
 from linkedapi.operations.unfollow_company import UnfollowCompany
 from linkedapi.operations.unfollow_person import UnfollowPerson
 from linkedapi.operations.unsave_job import UnsaveJob
+from linkedapi.operations.unsave_post import UnsavePost
 from linkedapi.operations.update_profile_about import UpdateProfileAbout
 from linkedapi.operations.update_profile_intro import UpdateProfileIntro
 from linkedapi.operations.withdraw_connection_request import WithdrawConnectionRequest
+from linkedapi.operations.withdraw_connection_requests import WithdrawConnectionRequests
 
 __all__ = [
     "AcceptInvitation",
@@ -156,8 +161,11 @@ __all__ = [
     "RetrievePerformance",
     "RetrieveProfileViewers",
     "RetrieveSSI",
+    "RetrieveSavedPosts",
+    "RetrieveThreads",
     "RetrieveTrackedJobs",
     "SaveJob",
+    "SavePost",
     "SearchCompanies",
     "SearchJobs",
     "SearchPeople",
@@ -172,7 +180,9 @@ __all__ = [
     "UnfollowCompany",
     "UnfollowPerson",
     "UnsaveJob",
+    "UnsavePost",
     "UpdateProfileAbout",
     "UpdateProfileIntro",
     "WithdrawConnectionRequest",
+    "WithdrawConnectionRequests",
 ]
