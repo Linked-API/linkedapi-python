@@ -33,6 +33,7 @@ from linkedapi.operations.nv_retrieve_list_accounts import NvRetrieveListAccount
 from linkedapi.operations.nv_retrieve_list_leads import NvRetrieveListLeads
 from linkedapi.operations.nv_retrieve_lists import NvRetrieveLists
 from linkedapi.operations.nv_retrieve_saved_searches import NvRetrieveSavedSearches
+from linkedapi.operations.nv_retrieve_threads import NvRetrieveThreads
 from linkedapi.operations.nv_save_account import NvSaveAccount
 from linkedapi.operations.nv_save_lead import NvSaveLead
 from linkedapi.operations.nv_search_companies import NvSearchCompanies
@@ -130,6 +131,7 @@ __all__ = [
     "NvRetrieveListLeads",
     "NvRetrieveLists",
     "NvRetrieveSavedSearches",
+    "NvRetrieveThreads",
     "NvSaveAccount",
     "NvSaveLead",
     "NvSearchCompanies",

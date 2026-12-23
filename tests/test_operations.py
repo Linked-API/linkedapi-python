@@ -77,6 +77,7 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         "nv_sync_conversation",
         "nv_sync_inbox",
         "nv_manage_conversation",
+        "nv_retrieve_threads",
         "nv_retrieve_alerts",
         "nv_save_lead",
         "nv_unsave_lead",
@@ -127,7 +128,7 @@ def test_linked_api_exposes_all_predefined_operations() -> None:
         assert hasattr(operation, "execute")
         assert hasattr(operation, "result")
         assert hasattr(operation, "cancel")
-    assert len(linkedapi.operations) == 89
+    assert len(linkedapi.operations) == 90
 
 
 def test_operation_mappers_match_node_contract() -> None:

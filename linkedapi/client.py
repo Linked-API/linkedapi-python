@@ -43,6 +43,7 @@ from linkedapi.operations import (
     NvRetrieveListLeads,
     NvRetrieveLists,
     NvRetrieveSavedSearches,
+    NvRetrieveThreads,
     NvSaveAccount,
     NvSaveLead,
     NvSearchCompanies,
@@ -188,6 +189,7 @@ class LinkedApi:
         self.nv_sync_conversation = NvSyncConversation(self.http_client)
         self.nv_sync_inbox = NvSyncInbox(self.http_client)
         self.nv_manage_conversation = NvManageConversation(self.http_client)
+        self.nv_retrieve_threads = NvRetrieveThreads(self.http_client)
         self.nv_retrieve_alerts = NvRetrieveAlerts(self.http_client)
         self.nv_retrieve_lists = NvRetrieveLists(self.http_client)
         self.nv_delete_list = NvDeleteList(self.http_client)
@@ -280,6 +282,7 @@ class LinkedApi:
             self.nv_sync_conversation,
             self.nv_sync_inbox,
             self.nv_manage_conversation,
+            self.nv_retrieve_threads,
             self.nv_retrieve_alerts,
             self.nv_retrieve_lists,
             self.nv_delete_list,

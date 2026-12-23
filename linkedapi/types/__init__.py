@@ -380,7 +380,13 @@ from linkedapi.types.statistics import (
     RetrievePerformanceResult,
     RetrieveSSIResult,
 )
-from linkedapi.types.threads import RetrieveThreadsParams, ThreadSummary
+from linkedapi.types.threads import (
+    NvRetrieveThreadsParams,
+    NvThreadSummary,
+    RetrieveThreadsParams,
+    ThreadFolder,
+    ThreadSummary,
+)
 from linkedapi.types.viewer_state import (
     ConnectionDegree,
     NvConnectionDegreeFilter,
@@ -601,6 +607,7 @@ __all__ = [
     "NvRetrieveListLeadsParams",
     "NvRetrieveListsParams",
     "NvRetrieveSavedSearchesParams",
+    "NvRetrieveThreadsParams",
     "NvSaveAccountParams",
     "NvSaveLeadParams",
     "NvSavedSearch",
@@ -614,6 +621,7 @@ __all__ = [
     "NvSyncConversationParams",
     "NvSyncConversationResult",
     "NvSyncInboxParams",
+    "NvThreadSummary",
     "NvUnsaveAccountParams",
     "NvUnsaveLeadParams",
     "PendingConnectionSession",
@@ -784,6 +792,7 @@ __all__ = [
     "SyncConversationResult",
     "SyncInboxParams",
     "SyncNetworkParams",
+    "ThreadFolder",
     "ThreadSummary",
     "TrackedJob",
     "UnarchiveJobParams",

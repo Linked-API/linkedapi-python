@@ -5,6 +5,7 @@ from typing import Any, Literal
 LinkedApiActionErrorType = Literal[
     "personNotFound",
     "leadLocked",
+    "savedLeadsStorageFull",
     "selfProfileNotAllowed",
     "personNotFollowable",
     "personLikelyChangedPublicUrl",
@@ -73,6 +74,8 @@ LinkedApiActionErrorType = Literal[
     "salesNavigatorOnboardingRequired",
     "conversationsNotSynced",
     "threadNotFound",
+    "threadNotWithPerson",
+    "folderUnavailable",
     "ssiNotAvailable",
     "profileFieldNotSupported",
     "invalidProfileValue",
@@ -85,6 +88,7 @@ LinkedApiActionErrorType = Literal[
 LINKED_API_ACTION_ERROR_TYPES: tuple[str, ...] = (
     "personNotFound",
     "leadLocked",
+    "savedLeadsStorageFull",
     "selfProfileNotAllowed",
     "personNotFollowable",
     "personLikelyChangedPublicUrl",
@@ -153,6 +157,8 @@ LINKED_API_ACTION_ERROR_TYPES: tuple[str, ...] = (
     "salesNavigatorOnboardingRequired",
     "conversationsNotSynced",
     "threadNotFound",
+    "threadNotWithPerson",
+    "folderUnavailable",
     "ssiNotAvailable",
     "profileFieldNotSupported",
     "invalidProfileValue",

@@ -47,6 +47,7 @@ def test_error_type_sets_match_node_contract() -> None:
     assert LINKED_API_ACTION_ERROR_TYPES == (
         "personNotFound",
         "leadLocked",
+        "savedLeadsStorageFull",
         "selfProfileNotAllowed",
         "personNotFollowable",
         "personLikelyChangedPublicUrl",
@@ -115,6 +116,8 @@ def test_error_type_sets_match_node_contract() -> None:
         "salesNavigatorOnboardingRequired",
         "conversationsNotSynced",
         "threadNotFound",
+        "threadNotWithPerson",
+        "folderUnavailable",
         "ssiNotAvailable",
         "profileFieldNotSupported",
         "invalidProfileValue",
@@ -148,13 +151,18 @@ def test_workflow_timeout_error_fields() -> None:
         ("rc_send_message", "rc.sendMessage", "messagingNotAllowed"),
         ("rc_search_people", "rc.searchPeople", "filterNotApplied"),
         ("rc_send_message", "rc.sendMessage", "limitExceeded"),
+        ("retrieve_threads", "st.retrieveThreads", "folderUnavailable"),
+        ("sync_conversation", "st.syncConversation", "threadNotWithPerson"),
+        ("sync_conversation", "st.syncConversation", "threadNotFound"),
+        ("nv_retrieve_threads", "nv.retrieveThreads", "noSalesNavigator"),
+        ("nv_save_lead", "nv.saveLead", "savedLeadsStorageFull"),
     ],
 )
-def test_recruiter_action_errors_keep_type_and_message(
+def test_action_errors_keep_type_and_message(
     fake_http_client: FakeHttpClient, method: str, action: str, error_type: str
 ) -> None:
     op = getattr(LinkedApi(fake_http_client), method)
-    message = "Recruiter could not complete this action"
+    message = "The action could not be completed"
     result = op.mapper.map_response(
         {"actionType": action, "success": False, "error": {"type": error_type, "message": message}}
     )

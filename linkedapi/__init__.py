@@ -71,6 +71,7 @@ from linkedapi.operations import (
     NvRetrieveListLeads,
     NvRetrieveLists,
     NvRetrieveSavedSearches,
+    NvRetrieveThreads,
     NvSaveAccount,
     NvSaveLead,
     NvSearchCompanies,
@@ -136,7 +137,7 @@ from linkedapi.webhooks import (
     verify_webhook_signature,
 )
 
-__version__ = "1.6.7"
+__version__ = "1.6.8"
 PredefinedOperation = Operation
 
 __all__ = [
@@ -202,6 +203,7 @@ __all__ = [
     "NvRetrieveListLeads",
     "NvRetrieveLists",
     "NvRetrieveSavedSearches",
+    "NvRetrieveThreads",
     "NvSaveAccount",
     "NvSaveLead",
     "NvSearchCompanies",

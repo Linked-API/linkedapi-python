@@ -11,10 +11,14 @@ def test_retrieve_threads_maps_params_and_keeps_inbox_order() -> None:
     operation = client.retrieve_threads
     assert operation.operation_name == "retrieveThreads"
     assert operation in client.operations
-    assert operation.mapper.map_request(RetrieveThreadsParams(limit=100, newer_than="2w")) == {
+    assert operation.mapper.map_request(
+        RetrieveThreadsParams(limit=100, newer_than="2w", older_than="1d", folder="archived")
+    ) == {
         "actionType": "st.retrieveThreads",
         "limit": 100,
         "newerThan": "2w",
+        "olderThan": "1d",
+        "folder": "archived",
     }
     assert operation.mapper.map_request(RetrieveThreadsParams()) == {
         "actionType": "st.retrieveThreads"
@@ -29,6 +33,11 @@ def test_retrieve_threads_maps_params_and_keeps_inbox_order() -> None:
             "urn": "urn:li:member:1",
             "headline": "Product Manager",
             "lastMessagePreview": "Thanks!",
+            "threadUrl": "https://www.linkedin.com/messaging/thread/2-newer/",
+            "isInMail": False,
+            "isStarred": True,
+            "isMuted": False,
+            "isPendingMessageRequest": False,
         },
         {
             "threadId": "2-older",
@@ -38,6 +47,11 @@ def test_retrieve_threads_maps_params_and_keeps_inbox_order() -> None:
             "urn": None,
             "headline": None,
             "lastMessagePreview": None,
+            "threadUrl": None,
+            "isInMail": None,
+            "isStarred": None,
+            "isMuted": None,
+            "isPendingMessageRequest": None,
         },
     ]
     for data in (rows, []):

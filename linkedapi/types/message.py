@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from linkedapi.types.base import LinkedApiModel
 from linkedapi.types.params import BaseActionParams
@@ -24,8 +24,16 @@ class SendMessageParams(BaseActionParams):
 
 
 class SyncConversationParams(BaseActionParams):
-    person_url: str
+    person_url: str | None = None
+    thread_id: str | None = Field(default=None, max_length=58)
     days: int | None = None
+
+    @model_validator(mode="after")
+    def validate_target(self) -> SyncConversationParams:
+        if (self.person_url is None) == (self.thread_id is None):
+            msg = "Provide exactly one of person_url and thread_id"
+            raise ValueError(msg)
+        return self
 
 
 class SyncConversationResult(LinkedApiModel):
