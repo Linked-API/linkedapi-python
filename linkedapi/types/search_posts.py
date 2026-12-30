@@ -70,8 +70,11 @@ class SearchPostsFilter(LinkedApiModel):
 
 
 class SearchPostsParams(BaseActionParams, LimitParams):
-    # Either "term" or "custom_search_url" must be provided. "limit" defaults to 10 and may go up
-    # to 100, or up to 20 when child actions are attached.
+    # "term" may be left out when "custom_search_url" or at least one of these filters is specified:
+    # "from_members", "from_companies", "mentioning_members", "mentioning_companies", "posted_by",
+    # "author_companies", "author_industries". "sort", "date_posted" and "content_type" alone are
+    # not enough. "limit" defaults to 10 and may go up to 100, or up to 20 when child actions are
+    # attached.
     term: str | None = None
     filter: SearchPostsFilter | None = None
     custom_search_url: str | None = None
